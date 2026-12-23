@@ -1,0 +1,681 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf0;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #176b45;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+nav {
+    margin-top: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffcc70;
+}
+
+/* Hero */
+.hero {
+    background: linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=1400");
+
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #ff9f1c;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Menu */
+.menu-section {
+    padding: 50px 7%;
+    text-align: center;
+}
+
+.menu-section h2,
+.cart-section h2,
+.about h2 {
+    font-size: 30px;
+    color: #176b45;
+    margin-bottom: 25px;
+}
+
+#searchInput {
+    width: 60%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.filters {
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 18px;
+    margin: 5px;
+    border: none;
+    background: #e5e5e5;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #176b45;
+    color: white;
+}
+
+/* Food Cards */
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding-bottom: 20px;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.food-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    margin: 15px 5px 8px;
+}
+
+.food-card p {
+    color: #176b45;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.food-card button,
+.bill button {
+    background: #ff9f1c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.food-card button:hover,
+.bill button:hover {
+    background: #e67e00;
+}
+
+/* Cart */
+.cart-section {
+    background: #f0f5ed;
+    padding: 50px 8%;
+    text-align: center;
+}
+
+#cartItems {
+    max-width: 650px;
+    margin: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 8px;
+    gap: 10px;
+}
+
+.cart-controls button {
+    padding: 5px 10px;
+    border: none;
+    background: #176b45;
+    color: white;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.cart-controls .remove {
+    background: #d9534f;
+}
+
+.bill {
+    background: white;
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.bill p {
+    margin: 12px 0;
+}
+
+.bill h3 {
+    margin: 20px 0;
+    color: #176b45;
+}
+
+.bill button {
+    width: 100%;
+    font-size: 16px;
+}
+
+/* About */
+.about {
+    padding: 50px 10%;
+    text-align: center;
+    line-height: 1.7;
+}
+
+/* Footer */
+footer {
+    background: #176b45;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    #searchInput {
+        width: 100%;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .menu-section {
+        padding: 35px 5%;
+    }
+}
+
+/* ===== BEAUTIFUL CART PAGE ===== */
+
+.cart-page {
+    background: #fffaf0;
+}
+
+/* Cart Hero */
+.cart-hero {
+    text-align: center;
+    padding: 35px 15px 25px;
+    background: linear-gradient(135deg, #176b45, #43a477);
+    color: white;
+    overflow: hidden;
+}
+
+.cart-hero h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.cart-hero p {
+    font-size: 16px;
+}
+
+/* Falling Food Animation Area */
+.falling-area {
+    position: relative;
+    height: 230px;
+    max-width: 450px;
+    margin: 15px auto;
+    overflow: hidden;
+}
+
+/* Basket */
+.basket {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 85px;
+    animation: basketBounce 2s infinite ease-in-out;
+    z-index: 2;
+}
+
+/* Food falling */
+.food-drop {
+    position: absolute;
+    top: -60px;
+    font-size: 35px;
+    animation: foodFall 3s infinite ease-in;
+}
+
+.food1 {
+    left: 12%;
+    animation-delay: 0s;
+}
+
+.food2 {
+    left: 28%;
+    animation-delay: 0.5s;
+}
+
+.food3 {
+    left: 45%;
+    animation-delay: 1s;
+}
+
+.food4 {
+    left: 60%;
+    animation-delay: 1.5s;
+}
+
+.food5 {
+    left: 75%;
+    animation-delay: 2s;
+}
+
+.food6 {
+    left: 88%;
+    animation-delay: 2.5s;
+}
+
+@keyframes foodFall {
+    0% {
+        top: -50px;
+        transform: rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    100% {
+        top: 170px;
+        transform: rotate(360deg) scale(0.6);
+        opacity: 0;
+    }
+}
+
+@keyframes basketBounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+/* Cart Section */
+.cart-section {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.cart-section h2 {
+    color: #176b45;
+    font-size: 30px;
+}
+
+.cart-subtitle {
+    color: #777;
+    margin: 10px 0 30px;
+}
+
+/* Animated Cart Items */
+.cart-item {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 750px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+    border-left: 5px solid #ff9f1c;
+
+    animation: itemDrop 0.8s ease-out both;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cart-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.13);
+}
+
+.cart-item:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.cart-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.cart-item:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+@keyframes itemDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.8);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(8px) scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Cart Controls */
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cart-controls button {
+    padding: 8px 12px;
+    border: none;
+    background: #176b45;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-controls button:hover {
+    background: #ff9f1c;
+    transform: scale(1.1);
+}
+
+.cart-controls .remove {
+    background: #e74c3c;
+}
+
+/* Bill Summary */
+.bill {
+    max-width: 450px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.bill h2 {
+    margin-bottom: 25px;
+}
+
+.bill p {
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+}
+
+.bill label {
+    display: block;
+    margin: 20px 0;
+    color: #555;
+}
+
+.bill h3 {
+    font-size: 24px;
+    color: #176b45;
+    margin: 20px 0;
+}
+
+/* Checkout Button */
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #ff8c00, #ffb347);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255,159,28,0.3);
+}
+
+.checkout-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(255,159,28,0.5);
+}
+
+/* Continue Shopping */
+.continue-shopping {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #176b45;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.continue-shopping:hover {
+    color: #ff9f1c;
+}
+
+/* Footer */
+.cart-page footer {
+    background: #123d2b;
+    padding: 30px;
+    text-align: center;
+    color: white;
+    line-height: 1.8;
+}
+
+/* Mobile */
+@media(max-width: 600px) {
+    .cart-hero h2 {
+        font-size: 25px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cart-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .bill {
+        padding: 20px;
+    }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion: reduce) {
+    .food-drop,
+    .basket,
+    .cart-item {
+        animation: none;
+    }
+}
+
+
+/* Delivery Location Section */
+
+.delivery-section {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.delivery-section h2 {
+    color: #176b45;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.delivery-section > p {
+    color: #777;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#deliveryMap {
+    width: 100%;
+    height: 350px;
+    border-radius: 12px;
+    z-index: 1;
+}
+
+.location-details {
+    margin-top: 20px;
+}
+
+.location-details label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.location-details textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+    font-size: 15px;
+}
+
+.location-details p {
+    margin-top: 12px;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+#useLocation {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: #176b45;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#useLocation:hover {
+    background: #ff9f1c;
+}
+
+#locationStatus {
+    color: #176b45;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    .delivery-section {
+        padding: 15px;
+    }
+
+    #deliveryMap {
+        height: 280px;
+    }
+}
+#deliveryMap {
+    height: 400px;
+    width: 100%;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 2px solid #ccc;
+    z-index: 1;
+}

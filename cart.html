@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - CraveCraft</title>
+    <link
+ rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body class="cart-page">
+
+<header>
+    <h1>🍽️ CraveCraft</h1>
+    <p>Your cravings, one cart away!</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#menu">Menu</a>
+        <a href="cart.html">My Cart 🛒</a>
+    </nav>
+</header>
+
+<!-- Animated Cart Banner -->
+<section class="cart-hero">
+    <h2>Your Delicious Choices!</h2>
+    <p>Good food is on its way to your cart.</p>
+
+    <div class="falling-area">
+        <span class="food-drop food1">🍕</span>
+        <span class="food-drop food2">🍔</span>
+        <span class="food-drop food3">🍟</span>
+        <span class="food-drop food4">🍩</span>
+        <span class="food-drop food5">🥤</span>
+        <span class="food-drop food6">🍱</span>
+
+        <div class="basket">
+            <span>🛒</span>
+        </div>
+    </div>
+
+    <h3>Every bite brings happiness ❤️</h3>
+</section>
+
+<section class="cart-section">
+    <h2>🛍️ Your Shopping Cart</h2>
+    <p class="cart-subtitle">Review your selected delicious items</p>
+
+    <div id="cartItems">
+        <p>Your cart is empty.</p>
+    </div>
+
+<!-- Delivery Location -->
+<div class="delivery-section">
+    <h2>📍 Choose Delivery Location</h2>
+    <p>Select your delivery location by moving the map or clicking on it.</p>
+
+    <div id="deliveryMap"></div>
+
+    <div class="location-details">
+        <label for="deliveryAddress">Delivery Address</label>
+        <textarea
+            id="deliveryAddress"
+            placeholder="Enter your hostel, room number, building or address..."
+            rows="3"></textarea>
+
+        <p>
+            Selected Latitude:
+            <span id="latitude">Not selected</span>
+        </p>
+
+        <p>
+            Selected Longitude:
+            <span id="longitude">Not selected</span>
+        </p>
+
+        <button type="button" id="useLocation">
+            📍 Use My Current Location
+        </button>
+
+        <p id="locationStatus"></p>
+    </div>
+</div>
+
+    <div class="bill">
+        <h2>🧾 Bill Summary</h2>
+
+        <p>Subtotal: ₹<span id="subtotal">0.00</span></p>
+        <p>GST (5%): ₹<span id="gst">0.00</span></p>
+
+        <label>
+            <input type="checkbox" id="discount">
+            Apply 10% Student Discount 🎓
+        </label>
+
+        <h3>Total: ₹<span id="total">0.00</span></h3>
+
+        <button onclick="checkout()" class="checkout-btn">
+            Confirm My Order →
+        </button>
+
+        <a href="index.html#menu" class="continue-shopping">
+            ← Continue Shopping
+        </a>
+    </div>
+</section>
+
+<footer>
+    <h3>CraveCraft - Campus Kitchen</h3>
+    <p>Made with ❤️ for Students</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+<script src="style.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</body>
+</html>
